@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Servicios Jurídicos por Horas - WII Creators S.A.S.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #2a3f6a;
+            --gold: #c9a84c;
+            --gold-light: #e0c97a;
+            --cream: #faf8f2;
+            --gray: #6b7280;
+            --light-gray: #f1f3f5;
+            --text: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 50px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .logo-section h1 {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #ffffff;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .logo-section h1 span {
+            display: block;
+            font-weight: 300;
+            font-size: 26px;
+            letter-spacing: 10px;
+            margin-top: -2px;
+        }
+
+        .logo-section .tagline {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 9px;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .header-info {
+            text-align: right;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .header-info a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        /* DATE & ADDRESSEE */
+        .meta-section {
+            padding: 40px 0 10px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .addressee {
+            margin-top: 25px;
+        }
+
+        .addressee p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .addressee .name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        /* SUBJECT LINE */
+        .subject {
+            margin: 30px 0;
+            padding: 18px 25px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .subject p {
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .subject strong {
+            font-weight: 700;
+        }
+
+        /* GREETING */
+        .greeting {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .intro {
+            font-size: 14px;
+            margin-bottom: 35px;
+            text-align: justify;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-number {
+            background: var(--navy);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', 'Futura', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-body {
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .section-body p {
+            margin-bottom: 14px;
+        }
+
+        /* SUBSECTIONS */
+        .subsection {
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold-light);
+        }
+
+        .subsection-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        /* HIGHLIGHT BOX — for the fee amount */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 10px;
+            padding: 30px 35px;
+            margin: 30px 0;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .highlight-box .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box .amount {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box .amount-note {
+            font-size: 13px;
+            margin-top: 6px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* RATE TABLE */
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .rate-table thead th {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .rate-table thead th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        .rate-table thead th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        .rate-table tbody td {
+            padding: 14px 20px;
+            font-size: 13px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .rate-table tbody tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .rate-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 6px;
+        }
+
+        .rate-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 6px 0;
+        }
+
+        .rate-table .rate-value {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* TEAM TABLE */
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .team-table thead th {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .team-table thead th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        .team-table thead th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        .team-table tbody td {
+            padding: 12px 20px;
+            font-size: 13px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .team-table tbody tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .team-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 6px;
+        }
+
+        .team-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 6px 0;
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 35px 0;
+        }
+
+        /* SIGNATURE */
+        .signature-section {
+            margin: 40px 0 30px;
+        }
+
+        .signature-block {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        .signer {
+            text-align: center;
+            flex: 1;
+        }
+
+        .signer .line {
+            border-top: 1px solid var(--navy);
+            width: 200px;
+            margin: 0 auto 8px;
+        }
+
+        .signer .signer-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .signer .signer-role {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--navy);
+            padding: 20px 60px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px 25px;
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 15px;
+            }
+            .header-info {
+                text-align: center;
+                font-size: 11px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .section-title {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+            .highlight-box {
+                padding: 20px 22px;
+            }
+            .highlight-box .amount {
+                font-size: 22px;
+            }
+            .signature-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .footer {
+                padding: 15px 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            .team-table thead th,
+            .team-table tbody td,
+            .rate-table thead th,
+            .rate-table tbody td {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            .subject {
+                padding: 14px 18px;
+            }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: #fff; }
+            .header { break-after: avoid; }
+            .section { break-inside: avoid; }
+            .highlight-box { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <svg width="260" height="80" viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+                    <text x="130" y="30" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', 'Georgia', serif" font-size="34" font-weight="400" fill="#ffffff" letter-spacing="8">MARÍN</text>
+                    <text x="130" y="58" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', 'Georgia', serif" font-size="34" font-weight="400" fill="#ffffff" letter-spacing="8">ORTEGA</text>
+                    <text x="130" y="75" text-anchor="middle" font-family="'Montserrat', 'Futura', sans-serif" font-size="9" font-weight="400" fill="#ffffff" letter-spacing="5">CONSULTORES JURÍDICOS</text>
+                </svg>
+            </div>
+            <div class="header-info">
+                Calle 98 #22-64, Oficina 512<br>
+                Bogotá D.C., Colombia<br>
+                <a href="https://marinortega.com">marinortega.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <!-- DATE & ADDRESSEE -->
+        <div class="meta-section">
+            <p class="date">Bogotá D.C., 13 de marzo de 2026</p>
+
+            <div class="addressee">
+                <p>Señora</p>
+                <p class="name">ANGIE VALERIA POLANÍA</p>
+                <p>Representante Legal</p>
+                <p>WII Creators S.A.S.</p>
+                <p>Ciudad.</p>
+            </div>
+        </div>
+
+        <!-- SUBJECT -->
+        <div class="subject">
+            <p><strong>Asunto:</strong> Propuesta de servicios jurídicos profesionales bajo esquema de tarifa por horas</p>
+        </div>
+
+        <!-- GREETING -->
+        <p class="greeting">Estimada Valeria:</p>
+
+        <!-- INTRODUCTORY PARAGRAPH -->
+        <p class="intro">
+            En atención a la terminación del Contrato de Prestación de Servicios Profesionales suscrito el 19 de noviembre de 2025, su Otrosí No. 1, y conforme a lo conversado entre las partes, por medio de la presente nos permitimos remitir a usted nuestra propuesta de servicios jurídicos profesionales bajo un esquema de tarifa por horas, con el fin de que WII Creators S.A.S. pueda continuar contando con el acompañamiento de Marín Ortega Consultores Jurídicos S.A.S. en los asuntos que así lo requieran, bajo un modelo flexible y ajustado a la demanda puntual de servicios.
+        </p>
+
+        <!-- I. DECLARACIONES GENERALES -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">I</div>
+                <div class="section-title">Declaraciones Generales</div>
+            </div>
+            <div class="section-body">
+                <p>Por medio de la presente propuesta confirmamos el interés y la intención de Marín Ortega Consultores Jurídicos S.A.S. (en adelante "MO" o la "Firma") en continuar prestando sus servicios profesionales a WII Creators S.A.S. bajo el esquema que se describe a continuación.</p>
+                <p>Igualmente, por medio de la presente, confirmamos que MO <em>(i)</em> no tiene conflicto de intereses con relación a los servicios que serían ejecutados y que están descritos en la presente propuesta, <em>(ii)</em> se compromete a mantener esta propuesta y su contenido bajo estricta confidencialidad, y <em>(iii)</em> cuenta con la experiencia y las capacidades para prestar los servicios solicitados.</p>
+            </div>
+        </div>
+
+        <!-- II. ALCANCE DE LOS SERVICIOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">II</div>
+                <div class="section-title">Alcance de los Servicios</div>
+            </div>
+            <div class="section-body">
+                <p>Bajo el esquema de tarifa por horas, MO estará en capacidad de prestar a WII Creators S.A.S. los siguientes servicios profesionales, los cuales serán activados a solicitud del Contratante y facturados conforme al tiempo efectivamente dedicado por el equipo asignado:</p>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.1. Derecho Contractual y Comercial</p>
+                    <p>Revisión, elaboración y negociación de contratos comerciales, incluidos contratos con marcas, agencias, clientes, proveedores, aliados o prestadores de servicios. Asimismo, revisión, elaboración y negociación de contratos con influenciadores, creadores de contenido o terceros vinculados a la operación del negocio. Gestión contractual a través de plataformas de firma electrónica cuando así se requiera.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.2. Propiedad Intelectual</p>
+                    <p>Acompañamiento en materia de propiedad intelectual, incluyendo estrategias de protección, revisión de activos intangibles, cesión, licencias y protección de contenido digital y audiovisual.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.3. Derecho Laboral</p>
+                    <p>Revisión de contratos laborales y de prestación de servicios, elaboración de documentos laborales, ajustes contractuales y lineamientos básicos en la materia.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.4. Estructuración Societaria y Corporativa</p>
+                    <p>Acompañamiento en la organización, ajuste y fortalecimiento de la estructura corporativa de WII Creators S.A.S. conforme a sus necesidades operativas y estratégicas, así como asesoría en gobierno corporativo, cumplimiento de obligaciones societarias y toma de decisiones.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.5. Consultoría General y Acompañamiento Estratégico</p>
+                    <p>Consultoría general en materia comercial, corporativa, digital, contractual y de cumplimiento normativo. Acompañamiento en negociaciones, reuniones y comunicaciones con terceros cuando ello sea solicitado por el Contratante. Asesoría en la toma de decisiones, revisión de riesgos legales y alineación estratégica de la operación.</p>
+                </div>
+
+                <div class="subsection">
+                    <p class="subsection-title">2.6. Representación Judicial y Administrativa</p>
+                    <p>MO podrá asumir la representación judicial o administrativa de WII Creators S.A.S. ante cualquier jurisdicción cuando el Contratante así lo solicite. No obstante, cada proceso de representación judicial o administrativa será objeto de una cotización y acuerdo independiente entre las partes, atendiendo la complejidad, cuantía y naturaleza del asunto específico. Las horas dedicadas a la preparación, seguimiento y gestión de dichos procesos se facturarán conforme a las tarifas establecidas en la presente propuesta.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- III. EQUIPO DE TRABAJO -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">III</div>
+                <div class="section-title">Equipo de Trabajo</div>
+            </div>
+            <div class="section-body">
+                <p>El equipo de abogados estará conformado, principalmente, por las siguientes personas, las cuales serán dirigidas y coordinadas por Germán Andrés Ortega Ochoa:</p>
+
+                <table class="team-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nicolás Marín Muñoz</td>
+                            <td>Socio</td>
+                        </tr>
+                        <tr>
+                            <td>Germán Andrés Ortega Ochoa</td>
+                            <td>Socio</td>
+                        </tr>
+                        <tr>
+                            <td>Juan Esteban Flechas</td>
+                            <td>Asociado</td>
+                        </tr>
+                        <tr>
+                            <td>Leonardo Faccini</td>
+                            <td>Paralegal</td>
+                        </tr>
+                        <tr>
+                            <td>Sofía González</td>
+                            <td>Paralegal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- IV. PROPUESTA ECONÓMICA -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">IV</div>
+                <div class="section-title">Propuesta Económica</div>
+            </div>
+            <div class="section-body">
+                <p>El valor de los honorarios de Marín Ortega Consultores Jurídicos por los servicios profesionales descritos en la presente propuesta se determinará conforme a las siguientes tarifas por hora, según el perfil del profesional asignado:</p>
+
+                <div class="highlight-box">
+                    <div class="label">Tarifas por hora profesional</div>
+                    <div class="amount" style="font-size: 20px; line-height: 1.6;">
+                        Socio: $410.000 COP/hora<br>
+                        Asociado: $360.000 COP/hora<br>
+                        Paralegal: $290.000 COP/hora
+                    </div>
+                    <div class="amount-note">IVA (19%) no incluido — se adicionará al momento de facturar.</div>
+                </div>
+
+                <table class="rate-table">
+                    <thead>
+                        <tr>
+                            <th>Perfil</th>
+                            <th>Tarifa / Hora</th>
+                            <th>Tarifa / Hora + IVA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Socio</td>
+                            <td class="rate-value">$410.000 COP</td>
+                            <td>$487.900 COP</td>
+                        </tr>
+                        <tr>
+                            <td>Asociado</td>
+                            <td class="rate-value">$360.000 COP</td>
+                            <td>$428.400 COP</td>
+                        </tr>
+                        <tr>
+                            <td>Paralegal</td>
+                            <td class="rate-value">$290.000 COP</td>
+                            <td>$345.100 COP</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>La facturación se realizará de manera mensual, con base en el reporte detallado de horas registrado en la plataforma de <em>time billing</em> de la Firma, el cual se remitirá al Contratante el día quince (15) de cada mes.</p>
+
+                <p>En lo que respecta a la representación judicial o administrativa, cada proceso será objeto de una cotización independiente que atenderá la complejidad, cuantía y naturaleza del asunto, pudiendo incluir honorarios fijos, cuotas de éxito o una combinación de ambas modalidades, según se acuerde entre las partes para cada caso específico.</p>
+            </div>
+        </div>
+
+        <!-- V. GASTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">V</div>
+                <div class="section-title">Gastos</div>
+            </div>
+            <div class="section-body">
+                <p>Todos los gastos en que incurra MO en desarrollo de los servicios profesionales objeto de la presente propuesta, incluyendo, sin limitarse a estos, pasajes aéreos, manutención, alojamiento, transporte, gastos notariales, obtención de copias documentales y gastos procesales (cuando a ello haya lugar), serán por cuenta y cargo exclusivamente del Cliente y serán facturados y reembolsados. Sin embargo, en los casos en que MO lo considere conveniente, bien por el monto del gasto o por cualquier otra circunstancia justificada, se podrá manejar bajo la modalidad de anticipos.</p>
+            </div>
+        </div>
+
+        <!-- VI. IMPUESTOS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">VI</div>
+                <div class="section-title">Impuestos</div>
+            </div>
+            <div class="section-body">
+                <p>El ofrecimiento económico de la presente propuesta comprende todos los impuestos que son de cargo exclusivo de MO. Por consiguiente, los términos económicos de esta oferta no incluyen los impuestos que por expresa disposición legal puedan corresponder a los Clientes.</p>
+                <p>Por ello, ninguno de los montos señalados en esta propuesta por concepto de honorarios profesionales incluye el impuesto sobre las ventas (IVA). En consecuencia, es necesario agregar en cada caso el monto correspondiente a este tributo a la tarifa que se encuentre vigente en el momento de expedición de las facturas, que en la actualidad es de diecinueve por ciento (19%).</p>
+            </div>
+        </div>
+
+        <!-- VII. MODALIDAD DE TRABAJO Y REPORTES -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">VII</div>
+                <div class="section-title">Modalidad de Trabajo y Reportes</div>
+            </div>
+            <div class="section-body">
+                <p>Los servicios se prestarán bajo demanda, es decir, cada vez que WII Creators S.A.S. requiera acompañamiento jurídico en cualquiera de las materias descritas en el alcance de esta propuesta, podrá activar los servicios de MO mediante comunicación directa con el equipo asignado.</p>
+                <p>MO llevará un registro detallado de las horas dedicadas a cada asunto a través de su plataforma de <em>time billing</em>, en la cual se registran las actividades realizadas, el profesional responsable y el tiempo dedicado a cada una. El Contratante podrá verificar en todo momento, a través de dicha plataforma, en qué se trabajó y cuánto tiempo se invirtió en cada asunto.</p>
+                <p>La liquidación de horas y el reporte correspondiente se enviarán al Contratante el día quince (15) de cada mes, junto con la factura del periodo inmediatamente anterior. Las fracciones de hora se facturarán de forma proporcional. El pago deberá realizarse dentro de los cinco (5) días hábiles siguientes a la recepción de la factura.</p>
+                <p>La presente propuesta no genera obligación de consumo mínimo de horas por parte del Contratante, ni compromiso de disponibilidad exclusiva por parte de la Firma. La aceptación de cada solicitud estará sujeta a la disponibilidad del equipo al momento de la petición.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CLOSING -->
+        <p class="intro">
+            Tendremos el mayor gusto en aclarar cualquier duda que se pueda presentar o en contestar cualquier pregunta que pueda surgir en relación con la presente oferta. Agradecemos su consideración y esperamos poder seguir acompañándolos.
+        </p>
+
+        <p class="greeting">Muy atentamente,</p>
+        <p class="greeting" style="margin-top: 8px; font-weight: 700; color: var(--navy);">Marín Ortega Consultores Jurídicos S.A.S.</p>
+
+        <!-- SIGNATURES -->
+        <div class="signature-section">
+            <div class="signature-block">
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Nicolás Marín Muñoz</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+                <div class="signer">
+                    <div class="line"></div>
+                    <p class="signer-name">Germán Andrés Ortega Ochoa</p>
+                    <p class="signer-role">Socio Director</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-content">
+            <span>Calle 98 #22-64, Oficina 512 — Bogotá D.C.</span>
+            <a href="https://marinortega.com">marinortega.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
